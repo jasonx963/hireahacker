@@ -1,461 +1,114 @@
-<!DOCTYPE html>
-<html lang="es-MX">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iPhone 16 / Pro / Pro Max – Oferta</title>
-  <meta name="description" content="iPhone 16 con estilo minimalista, selección de modelos y pago por transferencia.">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>“雇黑客”骗局识别演示 | Scam Awareness Demo</title>
+  <meta name="description" content="一个纯静态的演示站，用来教学如何识别常见的“雇黑客/监控他人账户”等诈骗网站的红旗信号。">
+  <link rel="icon" href="assets/icon.svg">
   <style>
     :root{
-      /* 苹果风：白底、浅灰分隔、深灰文本、蓝色主按钮（自定义色，非官方色号） */
-      --bg:#ffffff;
-      --ink:#111111;
-      --muted:#6e6e73;
-      --hairline:#d2d2d7;
-      --panel:#f5f5f7;
-      --blue:#0077ff;
-      --blue-ink:#ffffff;
-      --chip:#1d1d1f;
+      --bg:#0b1220; --card:#11192a; --ink:#e5eefc; --muted:#9bb0d1; --accent:#7dd3fc; --warn:#f59e0b; --bad:#ef4444; --good:#22c55e;
+      --ring:rgba(125,211,252,.35);
     }
-
     *{box-sizing:border-box}
-    html,body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--ink)}
-    img{display:block;max-width:100%;height:auto}
-    a{color:inherit;text-decoration:none}
-
-    /* 顶部导航 */
-    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
-    .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
-    .brand{font-weight:800;letter-spacing:.2px}
-    .nav-actions{display:flex;gap:10px;align-items:center}
-    .btn-link{border:0;background:transparent;color:var(--ink);font-weight:700;cursor:pointer;padding:8px 10px;border-radius:10px}
-    .btn-link:hover{background:#f2f2f2}
-    .btn-blue{background:var(--blue);color:var(--blue-ink);border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}
-    .btn-blue:hover{filter:brightness(0.95)}
-
-    /* 顶部横幅（滚动播报） */
-    .ticker{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);background:#fff}
-    .ticker-inner{max-width:1200px;margin:0 auto;padding:8px 16px;white-space:nowrap;overflow:hidden}
-    #tickerText{display:inline-block;will-change:transform;color:var(--muted);font-weight:700}
-
-    /* Hero */
-    .hero{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:28px 16px}
-    @media(max-width:960px){.hero{grid-template-columns:1fr}}
-    h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:.2px}
-    .lead{color:var(--muted);margin:6px 0 18px}
-    .panel{background:var(--panel);border:1px solid var(--hairline);border-radius:18px;padding:12px}
-    .time{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .time .label{font-weight:800}
-    .timer{display:flex;align-items:center;gap:8px;white-space:nowrap}
-    .tchip{background:#000;color:#fff;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:48px;border-radius:12px;font-weight:900;font-size:22px;letter-spacing:.5px}
-    .colon{font-weight:900;font-size:22px}
-    @media(max-width:420px){.tchip{min-width:46px;height:40px;font-size:18px}.colon{font-size:18px}}
-
-    .hero-visual{border-radius:18px;border:1px solid var(--hairline);background:#fff;padding:10px;display:flex;align-items:center;justify-content:center;min-height:260px}
-    .hero-visual img{object-fit:contain;max-height:360px}
-
-    /* 产品区 */
-    .section{max-width:1200px;margin:0 auto;padding:8px 16px 60px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:640px){.grid{grid-template-columns:1fr}}
-
-    .card{background:#fff;border:1px solid var(--hairline);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-    .pimg{background:#fff;padding:16px;border-bottom:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;aspect-ratio:1/1}
-    .pimg img{object-fit:contain;max-height:360px}
-    .content{padding:16px}
-    .title{font-weight:800;margin:4px 0 8px;font-size:18px}
-    .price{display:flex;align-items:flex-end;gap:10px;margin:8px 0}
-    .price .new{font-size:28px;font-weight:900}
-    .price .old{text-decoration:line-through;color:#8e8e93}
-    .off{margin-left:auto;background:#000;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
-
-    .opt-label{font-size:12px;color:var(--muted);font-weight:800;margin:10px 0 6px}
-
-    /* 容量（胶囊） */
-    .opt-row{display:flex;flex-wrap:wrap;gap:8px}
-    .opt-btn{background:#fff;border:1px solid var(--hairline);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
-    .opt-btn:hover{background:#f8f8f8}
-    .opt-btn.active{background:#000;color:#fff;border-color:#000}
-
-    /* 颜色（苹果风：圆形色块 + 下方文字） */
-    .color-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-    @media(max-width:420px){.color-row{grid-template-columns:repeat(3,1fr)}}
-    .color{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border:1px solid var(--hairline);border-radius:14px;background:#fff;cursor:pointer}
-    .color:hover{background:#f8f8f8}
-    .sw{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:var(--sw)}
-    .clabel{font-size:12px;font-weight:700;color:#333}
-    .color.active{outline:2px solid #000;outline-offset:2px}
-
-    .meta{display:flex;align-items:center;justify-content:space-between;color:#8e8e93;font-size:12px;margin-top:10px}
-    .cta{margin-top:12px}
-    .btn-cta{width:100%;background:var(--blue);color:#fff;font-weight:900;border:0;padding:12px 16px;border-radius:12px;cursor:pointer}
-    .btn-cta:hover{filter:brightness(0.95)}
-
-    /* 底部帮助条 */
-    .helpbar{position:sticky;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--hairline);padding:10px 0}
-    .helpbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
-    .small{color:var(--muted);font-weight:700}
-
-    /* 订单查询 Modal */
-    .mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:80}
-    .modal{background:#fff;border:1px solid var(--hairline);border-radius:16px;padding:18px;max-width:520px;width:92%}
-    .modal h3{margin:0 0 8px}
-    .row{display:grid;grid-template-columns:1fr auto;gap:10px}
-    .input{width:100%;padding:10px 12px;border:1px solid var(--hairline);border-radius:10px;font-size:14px}
-    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
-    .btn.gray{background:#f3f3f3}
-    .btn.primary{background:#000;color:#fff}
-    .order-card{background:#fafafa;border:1px solid var(--hairline);border-radius:12px;padding:10px;margin-top:10px}
-
-    /* 右下 WhatsApp 按钮 */
-    .wa-fab{position:fixed;right:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,#29d366,#21b954);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:70}
-    .wa-fab img{width:30px;height:30px}
+    html,body{margin:0;height:100%}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#172033 0,var(--bg) 50%,#0a0f1c 100%);color:var(--ink);line-height:1.6}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px;padding:12px 0}
+    header .badge{font-size:12px;color:#0b1220;background:linear-gradient(90deg,#7dd3fc,#93c5fd);padding:6px 10px;border-radius:999px;font-weight:700}
+    h1{margin:.2em 0 .4em;font-size:clamp(22px,2.8vw,36px);line-height:1.25}
+    .sub{color:var(--muted);max-width:70ch}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin:28px 0}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid rgba(148,163,184,.14);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:18px}
+    .card h3{margin:.2em 0 .6em;font-size:18px}
+    .card p{margin:.4em 0}
+    .card .list{margin:.4em 0;padding-left:18px}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.18);font-size:12px;color:var(--muted)}
+    .rf{display:flex;gap:10px;align-items:flex-start;margin:.55em 0}
+    .rf b{color:#fff}
+    .rf.bad .dot{background:var(--bad)}
+    .rf.warn .dot{background:var(--warn)}
+    .rf.good .dot{background:var(--good)}
+    .dot{width:10px;height:10px;border-radius:50%;margin-top:8px;box-shadow:0 0 0 6px var(--ring)}
+    details{background:rgba(148,163,184,.06);border:1px dashed rgba(148,163,184,.25);border-radius:14px;padding:12px 14px}
+    details[open]{background:rgba(148,163,184,.1)}
+    summary{cursor:pointer;font-weight:600}
+    code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.2);padding:.1em .35em;border-radius:6px}
+    footer{margin:30px 0 10px;color:var(--muted);font-size:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:rgba(148,163,184,.08);color:#fff;text-decoration:none}
+    .btn:hover{background:rgba(148,163,184,.14)}
+    @media(min-width:900px){
+      .col-4{grid-column:span 4}
+      .col-8{grid-column:span 8}
+      .col-6{grid-column:span 6}
+    }
+    @media(max-width:899px){
+      .grid{grid-template-columns:repeat(1,1fr)}
+      .col-4,.col-8,.col-6{grid-column:span 1}
+    }
+    .hl{background:linear-gradient(90deg,rgba(125,211,252,.18),rgba(59,130,246,.18));border:1px solid rgba(125,211,252,.35);padding:8px 10px;border-radius:12px}
   </style>
 </head>
 <body>
-
-  <!-- 顶部导航 -->
-  <header>
-    <div class="nav">
-      <div class="brand">Apple</div>
-      <div class="nav-actions">
-        <button class="btn-link" id="btnCentro">Orden</button>
-        <button class="btn-blue" id="btnTopWA">Contáctenos</button>
+  <div class="container">
+    <header>
+      <span class="badge">DEMO</span>
+      <div>
+        <h1>“雇黑客”骗局识别演示站</h1>
+        <p class="sub">本页是<strong>教学演示</strong>：把真实诈骗站常见结构抽象为安全样本，帮助你快速识别红旗，并提供合规维权/报案指引。页面为<span class="pill">纯静态 · 可部署到 GitHub Pages / Vercel</span></p>
       </div>
-    </div>
-    <div class="ticker">
-      <div class="ticker-inner"><span id="tickerText">Cargando últimas compras…</span></div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div>
-      <h1>iPhone 16 / Pro / Pro Max</h1>
-      <p class="lead">Ahorra 85%. Envío desde Apple. Calidad garantizada.</p>
-      <div class="panel">
-        <div class="time">
-          <div class="label">Tiempo restante de la oferta</div>
-          <div class="timer">
-            <span class="tchip" id="d">00</span><span class="colon">:</span>
-            <span class="tchip" id="h">00</span><span class="colon">:</span>
-            <span class="tchip" id="m">00</span><span class="colon">:</span>
-            <span class="tchip" id="s">00</span>
-          </div>
-          <div class="label" style="color:var(--muted)">Miles de usuarios están comprando</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <img src="images/16pro.png" alt="iPhone hero" loading="eager"
-           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop';">
-    </div>
-  </section>
+    <div class="grid">
+      <section class="card col-8">
+        <h3>常见红旗（Red Flags）</h3>
+        <div class="rf bad"><div class="dot"></div><p><b>宣称可非法入侵、监控他人账号/设备</b>，并承诺“无需预付”。这是典型诱饵。</p></div>
+        <div class="rf bad"><div class="dot"></div><p><b>大量夸张背书</b>（伪造媒体/组织 Logo、虚假“黑客集团”故事）。</p></div>
+        <div class="rf warn"><div class="dot"></div><p><b>只提供私聊联系方式</b>（WhatsApp/Telegram）、拒绝正规公司抬头与可核验地址。</p></div>
+        <div class="rf warn"><div class="dot"></div><p><b>域名档案异常</b>：新注册、隐私保护、无公司备案/税号、SSL 不匹配。</p></div>
+        <div class="rf bad"><div class="dot"></div><p><b>高频使用“军工级”“国家队”字眼</b>但无可验证资质与技术细节。</p></div>
+        <div class="rf warn"><div class="dot"></div><p><b>评论/案例全为匿名截图</b>，缺乏可交叉验证的证据链。</p></div>
+      </section>
 
-  <!-- 产品 -->
-  <section class="section">
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <!-- 底部帮助条 -->
-  <div class="helpbar">
-    <div class="helpbar-inner">
-      <div class="small">¿Necesitas ayuda? Nuestro equipo está en línea.</div>
-      <button class="btn-blue" id="btnBottomWA">Contactar por WhatsApp</button>
+      <aside class="card col-4">
+        <h3>合规与边界</h3>
+        <p class="hl">本演示<b>不提供任何违法服务</b>，仅用于科普反诈与舆情鉴别。</p>
+        <p>如果你已受骗：立即保留转账记录、聊天记录、网页快照，并向本地警方与平台申诉。</p>
+        <a class="btn" href="#checklist">查看检查清单</a>
+      </aside>
     </div>
+
+    <section id="checklist" class="card">
+      <h3>一步法检查清单</h3>
+      <ol class="list">
+        <li>用 <code>whois</code> 查域名注册时间与持有人；对新域名保持高度警惕。</li>
+        <li>核验对方是否有合法公司信息（税号、注册地址、负责人等公开可查）。</li>
+        <li>拒绝一切“先做事后付款/保证成功率”的说法。</li>
+        <li>遇到“远控/监听/破解密码”等关键词立即停止沟通并截图留证。</li>
+        <li>在官方平台（警方/12321/FTC 等）投诉并同步冻结相关收款通道。</li>
+      </ol>
+      <details>
+        <summary>我可以把这个页面用于培训吗？</summary>
+        <p>可以。本页<em>纯静态</em>，你可以 Fork 并在学校、企业安全培训中演示。请保留“演示/科普”标识，勿将页面用于商业获客。</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h3>技术说明（为部署优化）</h3>
+      <ul class="list">
+        <li>不依赖任何外部脚本/字体；仅 1 个 HTML 文件与 1 个 SVG 图标。</li>
+        <li>CSS 内联以减少请求，JS 非必要零脚本。</li>
+        <li>语义化标签（<code>&lt;header&gt;</code>、<code>&lt;section&gt;</code>、<code>&lt;aside&gt;</code>、<code>&lt;footer&gt;</code>）与可访问性对比度。</li>
+        <li>响应式 12 栅格（移动端自动单列）。</li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2025 Scam Awareness Demo · 仅用于反诈科普与合规培训
+    </footer>
   </div>
-
-  <!-- 订单查询 Modal -->
-  <div class="mask" id="modalMask">
-    <div class="modal">
-      <h3>Centro personal</h3>
-      <p class="small">Ingresa tu <b>número de pedido</b> o <b>teléfono</b> para consultar el estado y envío.</p>
-      <div class="row" style="margin-top:8px">
-        <input class="input" id="q" placeholder="Ej.: ORD2025... / +52 1 55..." />
-        <button class="btn primary" id="btnBuscar">Consultar</button>
-      </div>
-      <div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px">
-        <button class="btn gray" id="btnCerrar">Cerrar</button>
-      </div>
-      <div id="resultBox" style="margin-top:10px"></div>
-    </div>
-  </div>
-
-  <!-- 右下 WhatsApp 按钮 -->
-  <div class="wa-fab" id="waFab" title="WhatsApp">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-  </div>
-
-  <script>
-    // ===== 基本配置 =====
-    const WHATSAPP_PHONE = 'https://lihi.vip/t4sPq';
-    const FINISH_IN_MINUTES = 1440;
-    const CURRENCY = 'MX$';
-    const PAYMENT_URL = 'payment.html';
-
-    // 颜色 -> 色值（用于圆形色块）
-    const COLOR_HEX = {
-      'Negro':'#000000',
-      'Blanco':'#ffffff',
-      'Azul':'#cfe3ff',
-      'Dorado':'#f7e7b4',
-      'Rojo':'#ff4d4d',
-      'Verde':'#cde8cf',
-      'Rosa':'#ffd6e7',
-      'Titanio':'#d2d2d2'
-    };
-
-    // 产品数据（折扣信息不变：15%价 = 实付，页面文案 Ahorra 85% 不变）
-    const productos = [
-      {
-        id: 'ip16',
-        nombre: 'iPhone 16',
-        precioOriginal: { '128GB': 19999, '256GB': 22499, '512GB': 27499 },
-        descuento: 0.15, // 实付=原价*0.15 => Ahorra 85%
-        vendidos: 6473,
-        opciones: { almacenamiento: ['128GB','256GB','512GB'], color: ['Negro','Blanco','Azul','Verde','Rosa'] },
-        img: 'images/16.png'
-      },
-      {
-        id: 'ip16pro',
-        nombre: 'iPhone 16 Pro',
-        precioOriginal: { '128GB': 25999, '256GB': 28499, '512GB': 33499, '1TB': 38499 },
-        descuento: 0.15,
-        vendidos: 7941,
-        opciones: { almacenamiento: ['128GB','256GB','512GB','1TB'], color: ['Negro','Blanco','Dorado','Azul'] },
-        img: 'images/16pro.png'
-      },
-      {
-        id: 'ip16promax',
-        nombre: 'iPhone 16 Pro Max',
-        precioOriginal: { '256GB': 30999, '512GB': 35999, '1TB': 40999 },
-        descuento: 0.15,
-        vendidos: 8758,
-        opciones: { almacenamiento: ['256GB','512GB','1TB'], color: ['Negro','Blanco','Dorado','Azul','Rojo'] },
-        img: 'images/16promax.png'
-      }
-    ];
-
-    const grid = document.getElementById('grid');
-    const money = n => CURRENCY + new Intl.NumberFormat('es-MX').format(Math.round(n));
-    const seleccion = {};
-    window.productos = productos;
-    window.seleccion = seleccion;
-
-    // 倒计时
-    function getDeadline(){
-      const key='pdd_iphone_deadline';
-      const saved=localStorage.getItem(key);
-      const now=Date.now();
-      let deadline=saved?parseInt(saved,10):0;
-      if(!deadline || deadline<now){
-        deadline = now + FINISH_IN_MINUTES*60*1000;
-        localStorage.setItem(key,String(deadline));
-      }
-      return deadline;
-    }
-    function two(n){ return String(n).padStart(2,'0'); }
-    function tick(){
-      const remain = Math.max(0, getDeadline()-Date.now());
-      const totalSec = Math.floor(remain/1000);
-      const d=Math.floor(totalSec/86400),
-            h=Math.floor(totalSec%86400/3600),
-            m=Math.floor(totalSec%3600/60),
-            s=totalSec%60;
-      document.getElementById('d').textContent=two(d);
-      document.getElementById('h').textContent=two(h);
-      document.getElementById('m').textContent=two(m);
-      document.getElementById('s').textContent=two(s);
-    }
-    setInterval(tick,1000); tick();
-
-    // 价格更新（容量变更）
-    function updatePrice(cardId, storage){
-      const p = productos.find(x=>x.id===cardId);
-      if(!p || !storage) return;
-      const original = p.precioOriginal[storage];
-      const discount = Math.round(original * p.descuento);
-      const card = grid.querySelector(`.card[data-id="${cardId}"]`);
-      if(!card) return;
-      const priceNew = card.querySelector('.price .new');
-      const priceOld = card.querySelector('.price .old');
-      if(priceNew && priceOld){
-        priceNew.textContent = money(discount);
-        priceOld.textContent = money(original);
-      }
-    }
-
-    // 渲染产品卡（颜色用圆形色块 + 文字）
-    function renderProductos(){
-      grid.innerHTML = productos.map(p=>{
-        const def = p.opciones.almacenamiento[0];
-        const nuevo = Math.round(p.precioOriginal[def] * p.descuento);
-        const offPct = Math.round((1 - p.descuento) * 100); // 85
-        return `
-          <article class="card" data-id="${p.id}">
-            <div class="pimg">
-              <img loading="lazy" src="${p.img}" alt="${p.nombre}"
-                   onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop';">
-            </div>
-            <div class="content">
-              <div class="title">${p.nombre}</div>
-              <div class="price">
-                <div class="new">${money(nuevo)}</div>
-                <div class="old">${money(p.precioOriginal[def])}</div>
-                <span class="off">Ahorra ${offPct}%</span>
-              </div>
-
-              <div class="opt-label">Almacenamiento</div>
-              <div class="opt-row">
-                ${p.opciones.almacenamiento.map(opt=>`<button class="opt-btn" data-id="${p.id}" data-tipo="storage" data-valor="${opt}">${opt}</button>`).join('')}
-              </div>
-
-              <div class="opt-label">Color</div>
-              <div class="color-row">
-                ${p.opciones.color.map(c=>{
-                  const hex = COLOR_HEX[c] || '#ccc';
-                  return `<button class="color" data-id="${p.id}" data-tipo="color" data-valor="${c}" aria-label="${c}">
-                    <span class="sw" style="--sw:${hex}"></span>
-                    <span class="clabel">${c}</span>
-                  </button>`;
-                }).join('')}
-              </div>
-
-              <div class="meta">
-                <span>${p.vendidos.toLocaleString('es-MX')} compras</span>
-                <span>Envío rápido</span>
-              </div>
-
-              <div class="cta">
-                <button class="btn-cta" data-contact="${p.nombre}" data-product-id="${p.id}">Comprar</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      // 选择交互（容量/颜色）
-      grid.querySelectorAll('.opt-btn,.color').forEach(el=>{
-        el.addEventListener('click', e=>{
-          const t=e.currentTarget; const id=t.dataset.id; const tipo=t.dataset.tipo; const valor=t.dataset.valor;
-          seleccion[id]=seleccion[id]||{};
-          seleccion[id][tipo] = (seleccion[id][tipo]===valor)? null : valor;
-
-          const isColor = t.classList.contains('color');
-          const sel = isColor ? '.color' : '.opt-btn';
-          grid.querySelectorAll(`${sel}[data-id="${id}"][data-tipo="${tipo}"]`).forEach(x=>x.classList.remove('active'));
-          if(seleccion[id][tipo]){
-            grid.querySelector(`${sel}[data-id="${id}"][data-tipo="${tipo}"][data-valor="${valor}"]`)?.classList.add('active');
-          }
-
-          if(tipo==='storage') updatePrice(id, valor);
-        });
-      });
-    }
-    renderProductos();
-
-    // 支付（新开窗口，传型号/颜色/价格）
-    (function(){
-      document.addEventListener('click', function(e){
-        const btn = e.target && e.target.closest && e.target.closest('button.btn-cta[data-product-id]');
-        if(!btn) return;
-        const productId   = btn.getAttribute('data-product-id') || '';
-        const productName = btn.getAttribute('data-contact')    || '';
-        const s = (window.seleccion && window.seleccion[productId]) || {};
-        const productObj = (window.productos || []).find(p=>p.id===productId) || null;
-
-        let storage = s.storage || '';
-        let color   = s.color   || '';
-        let price   = '';
-
-        if(productObj){
-          if(!storage && productObj.opciones?.almacenamiento?.length){
-            storage = productObj.opciones.almacenamiento[0];
-          }
-          const original = productObj.precioOriginal?.[storage];
-          if(typeof original === 'number'){
-            price = Math.round(original * (typeof productObj.descuento==='number' ? productObj.descuento : 1));
-          }
-        }
-
-        const picked = productName + (storage?(' '+storage):'') + (color?(' '+color):'');
-        const params = new URLSearchParams({
-          product:   picked,
-          productId: productId,
-          storage:   storage || '',
-          color:     color   || '',
-          price:     price   || ''
-        });
-        const url = `${PAYMENT_URL}?${params.toString()}`;
-
-        e.preventDefault(); e.stopPropagation();
-        if(typeof e.stopImmediatePropagation==='function') e.stopImmediatePropagation();
-        const w = window.open(url,'_blank');
-        if(w){ try{ w.opener = null; }catch(_){} }
-      }, true);
-    })();
-
-    // 订单查询（/api/orders）
-    const modal = document.getElementById('modalMask');
-    document.getElementById('btnCentro').onclick = ()=>{ modal.style.display='flex'; document.getElementById('q').focus(); };
-    document.getElementById('btnCerrar').onclick = ()=>{ modal.style.display='none'; document.getElementById('resultBox').innerHTML=''; document.getElementById('q').value=''; };
-    async function fetchOrders(q){
-      try{
-        if(!q) return [];
-        let url = '/api/orders?';
-        url += (q.startsWith('+') ? 'phone=' : 'orderId=') + encodeURIComponent(q);
-        const r = await fetch(url, { cache:'no-store' });
-        if(!r.ok) return [];
-        return await r.json();
-      }catch(_){ return []; }
-    }
-    document.getElementById('btnBuscar').onclick = async ()=>{
-      const box = document.getElementById('resultBox');
-      const q = (document.getElementById('q').value||'').trim();
-      box.innerHTML = '<div class="small">Consultando…</div>';
-      const list = await fetchOrders(q);
-      if(!list || list.length===0){ box.innerHTML='<div class="small" style="color:#c00">No encontrado.</div>'; return; }
-      box.innerHTML = list.map(o=>`
-        <div class="order-card">
-          <div><b>Número de pedido:</b> ${o.orderId || '-'}</div>
-          <div><b>Cliente:</b> ${o.name || '-'}</div>
-          <div><b>Teléfono:</b> ${o.phone || '-'}</div>
-          <div><b>Producto:</b> ${o.product || '-'} ${o.color?('('+o.color+')'):''} ×${o.qty||1}</div>
-          <div><b>Precio:</b> ${o.price || '-'}</div>
-          <div><b>Estado:</b> ${o.status || 'En proceso'}</div>
-          <div><b>Transportista:</b> ${o.carrier || '-'}</div>
-          <div><b>Número de envío:</b> ${o.tracking || '-'}</div>
-          <div><b>Actualizado:</b> ${o.updatedAt || '-'}</div>
-        </div>
-      `).join('');
-    };
-
-    // 滚动播报（/api/feed）
-    (async function loadTicker(){
-      try{
-        const r = await fetch('/api/feed', { cache:'no-store' });
-        const { ok, items } = await r.json();
-        if(!ok || !items) return;
-        const lines = items.map(o=>{
-          const when = (o.updatedAt||'').slice(5,16).replace(' ',' ');
-          return `【${when}】${o.name} compró ${o.product}${o.color?('('+o.color+')'):''} ×${o.qty}`;
-        });
-        const el = document.getElementById('tickerText');
-        el.textContent = lines.join('　|　') || 'Reporte de compras recientes…';
-        let off=0; setInterval(()=>{ off=(off+1)%50000; el.style.transform=`translateX(${-off}px)`; }, 30);
-      }catch(_){}
-    })();
-
-    // WhatsApp
-    function openWhatsApp(producto){
-      const text = encodeURIComponent(`Hola, comuníquese con atención al cliente vía WhatsApp${producto?(' por '+producto):''}.`);
-      window.open(`${WHATSAPP_PHONE}?text=${text}`, '_blank');
-    }
-    document.getElementById('btnTopWA').onclick = ()=>openWhatsApp('');
-    document.getElementById('btnBottomWA').onclick = ()=>openWhatsApp('');
-    document.getElementById('waFab').onclick = ()=>openWhatsApp('');
-  </script>
 </body>
 </html>
