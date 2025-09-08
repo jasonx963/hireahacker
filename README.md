@@ -1,9 +1,10 @@
-# Static Blog (GitHub Pages friendly)
 
-This folder contains a static blog index and three post pages.
-No PHP/WordPress code is needed. Deploy by uploading everything to your GitHub repo root and enabling **Settings → Pages**.
+# Our Latest News (3 static cards) — GitHub Pages ready
 
-- `index.html` — Blog listing (“Our Latest News”)
-- `posts/online-reputation-management-hacking.html`
-- `posts/hire-hacker-without-upfront-payments.html`
-- `posts/how-to-hack-a-celebrity.html`
+- Place `index.html` at repo root.
+- Put your three posts under `posts/` with the same filenames:
+  - posts/online-reputation-management-hacking.html
+  - posts/hire-hacker-without-upfront-payments.html
+  - posts/how-to-hack-a-celebrity.html
+
+Enable GitHub Pages (Settings → Pages), branch `main`, folder `/root`.
