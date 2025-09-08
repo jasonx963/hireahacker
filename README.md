@@ -1,18 +1,9 @@
-# “雇黑客”骗局识别演示（纯静态站）
+# GitHub Pages 版本（历史快照·用于科普演示）
 
-一个只含 `index.html` 与 `assets/icon.svg` 的极简静态页面，用于**反诈科普**与**培训演示**。
+- 已移除 Wayback/Archive.org 的 `wombat/athena/ruffle` 注入与顶栏样式，保留页面本身内容。
+- 资源链接仍指向 `web.archive.org` 以确保页面在 GitHub Pages 上稳定渲染。
+- 顶部加入 1 行科普提示（非商业用途）。
 
-## 本地预览
-双击 `index.html` 即可本地打开。
-
-## 部署到 GitHub Pages
-1. 新建仓库（Public）。
-2. 把本项目所有文件提交到仓库根目录。
-3. 进入 **Settings → Pages**：
-   - **Branch** 选择 `main`，**/root**。
-   - 保存后等 1 分钟，Pages 即可生效。
-
-## 部署到 Vercel（可选）
-- 直接 **New Project → Import Git Repository**，保持默认即可。
-
-> 注意：本仓库仅用于**教学演示**，请勿用于任何违法或灰产用途。
+## 部署
+- 直接把本仓库根目录的文件上传到 GitHub 仓库的根（`index.html` 必须在根目录）。
+- 在 **Settings → Pages** 中选择 `main` 分支 + `/root`，保存后即可访问。
